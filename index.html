@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Filmly</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <script src="js/storage.js"></script>
+  <script>
+    // Точка входа: авторизован — в каталог, иначе — на страницу входа
+    location.replace(Store.currentUser() ? 'catalog.html' : 'login.html');
+  </script>
+</body>
+</html>
