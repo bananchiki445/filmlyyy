@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Вход — Filmly</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <h1 class="logo">Filmly</h1>
+    <p class="auth-sub">Вход в аккаунт</p>
+
+    <form id="authForm" data-mode="login" novalidate>
+      <div id="formError" class="form-error" role="alert" hidden></div>
+
+      <div class="field">
+        <label for="email">Электронная почта</label>
+        <input class="input" id="email" type="email" placeholder="example@mail.ru" autocomplete="email">
+        <div class="error"></div>
+      </div>
+
+      <div class="field">
+        <label for="password">Пароль</label>
+        <input class="input" id="password" type="password" placeholder="Введите пароль" autocomplete="current-password">
+        <div class="error"></div>
+      </div>
+
+      <button class="btn btn-primary btn-block" type="submit">Войти</button>
+    </form>
+
+    <p class="auth-foot">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
