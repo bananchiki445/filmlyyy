@@ -28,5 +28,5 @@
 ## Запуск проекта
 
 1. Склонируйте ссылку:
-   ```bash
-  https://bananchiki445.github.io/filmlyyy/
+   ```bash https://bananchiki445.github.io/filmlyyy/
+  
