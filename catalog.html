@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Каталог — Filmly</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+
+    <header class="topbar">
+      <a href="catalog.html" class="logo">Filmly</a>
+      <div class="topbar-right">
+        <span>Добро пожаловать, <b id="userName"></b></span>
+        <button class="btn btn-sm" id="logoutBtn" type="button">Выйти</button>
+      </div>
+    </header>
+
+    <!-- Количество фильмов по каждому статусу (п. 6 ТЗ) -->
+    <section class="stats" id="stats" aria-label="Количество фильмов по статусам">
+      <div class="stat" data-status="want"><span class="stat-num" id="cntWant">0</span><span class="stat-label">Хочу посмотреть</span></div>
+      <div class="stat" data-status="watching"><span class="stat-num" id="cntWatching">0</span><span class="stat-label">Смотрю</span></div>
+      <div class="stat" data-status="watched"><span class="stat-num" id="cntWatched">0</span><span class="stat-label">Посмотрел</span></div>
+    </section>
+
+    <!-- Поиск, фильтры, сортировка -->
+    <section class="toolbar">
+      <div class="field">
+        <label for="search">Поиск по названию</label>
+        <input class="input" id="search" type="search" placeholder="Введите название фильма" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="fStatus">Фильтр по статусу</label>
+        <select class="select" id="fStatus">
+          <option value="">Все статусы</option>
+          <option value="want">Хочу посмотреть</option>
+          <option value="watching">Смотрю</option>
+          <option value="watched">Посмотрел</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fGenre">Фильтр по жанру</label>
+        <select class="select" id="fGenre"><option value="">Все жанры</option></select>
+      </div>
+      <div class="field">
+        <label for="sort">Сортировка</label>
+        <select class="select" id="sort">
+          <option value="date-desc">Дата добавления (новые)</option>
+          <option value="date-asc">Дата добавления (старые)</option>
+          <option value="title-asc">Название А → Я</option>
+          <option value="title-desc">Название Я → А</option>
+          <option value="rating-desc">Оценка (высокая)</option>
+          <option value="rating-asc">Оценка (низкая)</option>
+        </select>
+      </div>
+      <a class="btn btn-primary" href="film-form.html">+ Добавить</a>
+    </section>
+
+    <div class="toolbar-extra">
+      <button class="chip" id="favOnly" type="button" aria-pressed="false">♥ Только избранное</button>
+      <button class="chip" id="resetBtn" type="button" hidden>Сбросить фильтры</button>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+
+    <!-- Список фильмов -->
+    <ul class="film-list" id="filmList"></ul>
+    <div class="empty" id="empty" hidden></div>
+
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>
