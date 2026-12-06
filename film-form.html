@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Фильм — Filmly</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+
+    <header class="topbar">
+      <a href="catalog.html" class="logo">Filmly</a>
+      <div class="topbar-right">
+        <span>Добро пожаловать, <b id="userName"></b></span>
+        <button class="btn btn-sm" id="logoutBtn" type="button">Выйти</button>
+      </div>
+    </header>
+
+    <div class="form-wrap">
+      <p><a class="back-link" href="catalog.html">← Назад в каталог</a></p>
+
+      <main class="form-card">
+        <h1 class="page-title" id="pageTitle">Новый фильм</h1>
+        <p class="page-sub" id="pageSub">Добавление в каталог</p>
+
+        <form id="filmForm" novalidate>
+
+          <div class="field">
+            <label for="title">Название *</label>
+            <input class="input" id="title" type="text" maxlength="120" placeholder="Например: Начало" autocomplete="off">
+            <div class="error"></div>
+          </div>
+
+          <div class="field">
+            <label for="genre">Жанр *</label>
+            <select class="select" id="genre">
+              <option value="">Выберите жанр</option>
+            </select>
+            <div class="error"></div>
+          </div>
+
+          <div class="field">
+            <span class="label">Статус</span>
+            <div class="segmented" role="radiogroup" aria-label="Статус">
+              <input type="radio" name="status" id="st-want" value="want" checked>
+              <label for="st-want">Хочу посмотреть</label>
+              <input type="radio" name="status" id="st-watching" value="watching">
+              <label for="st-watching">Смотрю</label>
+              <input type="radio" name="status" id="st-watched" value="watched">
+              <label for="st-watched">Посмотрел</label>
+            </div>
+          </div>
+
+          <!-- Оценка доступна только при статусе «Посмотрел» (п. 2 ТЗ) -->
+          <div class="field rating-field disabled" id="ratingField">
+            <span class="label">Моя оценка</span>
+            <div class="star-input" id="stars" role="group" aria-label="Оценка от 1 до 5"></div>
+            <div class="hint" id="ratingHint">Оценка доступна только для статуса «Посмотрел»</div>
+          </div>
+
+          <div class="field">
+            <label class="check">
+              <input type="checkbox" id="favorite">
+              Добавить в избранное
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <a class="btn" href="catalog.html">Отмена</a>
+            <button class="btn btn-primary" type="submit" id="submitBtn">Добавить фильм</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/film-form.js"></script>
+</body>
+</html>
